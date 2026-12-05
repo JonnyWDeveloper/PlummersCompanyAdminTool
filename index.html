@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10263f">
+    <title>VVS Akuten — administration</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="VVS Akuten startsida">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span><strong>VVS Akuten</strong><small>Administration</small></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Sparas på den här enheten</div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <p class="eyebrow">ARBETSVERKTYG</p>
+        <nav aria-label="Huvudmeny">
+          <button class="nav-link active" type="button" data-view="jobs"><span aria-hidden="true">▤</span> Arbeten</button>
+          <button class="nav-link" type="button" data-view="invoices"><span aria-hidden="true">▧</span> Fakturor</button>
+          <button class="nav-link" type="button" data-view="backup"><span aria-hidden="true">⇧</span> Säkerhetskopiering</button>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="lock-icon" aria-hidden="true">▣</span>
+          <p>Uppgifterna lämnar inte webbläsaren. Exportera regelbundet en säkerhetskopia.</p>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section class="view active" id="view-jobs">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">KUNDREGISTER</p>
+              <h1>Registrera arbete</h1>
+              <p class="subtitle">Lägg till ett utfört arbete och spara underlaget för fakturering.</p>
+            </div>
+            <div class="count-card"><strong id="job-count">0</strong><span>sparade arbeten</span></div>
+          </div>
+
+          <form id="job-form" class="panel form-panel">
+            <div class="panel-heading">
+              <div><h2>Nytt arbetsunderlag</h2><p>Fyll i kund- och arbetsuppgifter nedan.</p></div>
+              <span class="required-note">* Obligatoriska fält</span>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>Kundens namn <b>*</b></span>
+                <input name="owner" autocomplete="name" required>
+              </label>
+              <label class="field">
+                <span>Datum <b>*</b></span>
+                <input name="date" type="date" required>
+              </label>
+              <label class="field">
+                <span>Kundens adress <b>*</b></span>
+                <input name="address" autocomplete="street-address" required>
+              </label>
+              <label class="field">
+                <span>Åtgärd / arbete <b>*</b></span>
+                <input name="work" required>
+              </label>
+              <label class="field">
+                <span>Fastighetens typ <b>*</b></span>
+                <input name="type" placeholder="Ex. villa, bostadsrätt" required>
+              </label>
+              <label class="field">
+                <span>Kostnad (SEK) <b>*</b></span>
+                <input name="cost" type="number" min="0" max="2147483647" step="1" inputmode="numeric" required>
+              </label>
+              <label class="field">
+                <span>Fastighetens beteckning / adress <b>*</b></span>
+                <input name="estate" required>
+              </label>
+            </div>
+            <div class="form-actions">
+              <p>Arbetsunderlag och fastighetsuppgifter sparas separat.</p>
+              <button class="button primary" type="submit"><span aria-hidden="true">＋</span> Spara arbete</button>
+            </div>
+          </form>
+
+          <div class="section-heading">
+            <div><h2>Senaste arbeten</h2><p>Dina sparade arbetsunderlag på den här enheten.</p></div>
+            <button type="button" class="text-button" data-go="invoices">Visa fakturor →</button>
+          </div>
+          <div id="recent-jobs" class="panel table-panel"></div>
+        </section>
+
+        <section class="view" id="view-invoices" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">FAKTURERING</p><h1>Fakturor</h1><p class="subtitle">Sök efter kund och skapa ett utskriftsklart fakturaunderlag.</p></div>
+          </div>
+          <div class="panel search-panel">
+            <label class="field search-field">
+              <span>Sök efter kundnamn</span>
+              <input id="invoice-search" type="search" placeholder="Börja skriva ett kundnamn…" autocomplete="off">
+            </label>
+            <p class="help-text">Sökningen visar alla arbeten som matchar kundnamnet.</p>
+          </div>
+          <div id="invoice-results" class="invoice-results"></div>
+          <section id="invoice-preview" class="panel invoice-preview" hidden aria-live="polite"></section>
+        </section>
+
+        <section class="view" id="view-backup" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">DINA UPPGIFTER</p><h1>Säkerhetskopiering</h1><p class="subtitle">Spara en kopia av registret eller återställ från tidigare CSV-filer.</p></div>
+          </div>
+          <div class="backup-grid">
+            <article class="panel backup-card">
+              <span class="backup-icon" aria-hidden="true">↓</span>
+              <h2>Exportera säkerhetskopia</h2>
+              <p>Ladda ner både fakturaunderlag och fastighetsregister som CSV-filer. Förvara filerna på en säker plats.</p>
+              <button type="button" class="button primary" id="export-button">Ladda ner CSV-filer</button>
+            </article>
+            <article class="panel backup-card">
+              <span class="backup-icon" aria-hidden="true">↑</span>
+              <h2>Importera från CSV</h2>
+              <p>Välj fakturor.csv och, om du har den, estates.csv. Importen ersätter registret på den här enheten.</p>
+              <label class="button secondary file-button" for="import-files">Välj CSV-filer</label>
+              <input id="import-files" type="file" accept=".csv,text/csv" multiple hidden>
+              <p class="file-note" id="file-note">Inga filer valda</p>
+            </article>
+          </div>
+          <div class="notice"><strong>Viktigt om lagring</strong><p>GitHub Pages är en statisk webbplats. Uppgifterna sparas endast i den här webbläsaren och synkas inte mellan enheter. Rensa inte webbläsardata utan att först exportera en säkerhetskopia. Undvik att använda delade eller offentliga datorer.</p></div>
+        </section>
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+      </div>
+    </main>
+  </body>
+</html>
