@@ -10,6 +10,8 @@ Because GitHub Pages is public hosting, the website files are public. Do not put
 
 ## Publishing
 
-GitHub Actions deploys the contents of the repository to Pages whenever a commit is pushed to `master`. The site URL is:
+For the first deployment, open the repository's **Settings → Pages** and set the build and deployment source to **GitHub Actions**. Then run **Deploy static site to GitHub Pages** from the repository's Actions tab. Later commits to `master` are configured to deploy automatically.
+
+The site URL is:
 
 https://jonnywdeveloper.github.io/PlummersCompanyAdminTool/
